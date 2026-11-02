@@ -108,3 +108,243 @@ a:hover { color: var(--color-accent); }
 .faq summary::after { content: "+"; flex: none; color: var(--color-accent-2-700); font-size: 24px; line-height: 1; }
 .faq details[open] summary::after { content: "−"; }
 .faq details > p { font-size: 16px; line-height: 26px; margin: 0; padding: 0 0 22px; max-width: 64ch; color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Motion and modern finish. Pure CSS, layered over the pages as they are:
+   load-in on the hero, scroll-linked reveals where the browser supports
+   scroll timelines (elsewhere the content is simply shown), and hover
+   feedback on buttons, links and cards. All of it switches off under
+   prefers-reduced-motion.
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* The hero glow bleeds past the content box; clip (not hidden) keeps the
+   sticky nav working while stopping a sideways scroll. */
+body { overflow-x: clip; }
+
+/* — buttons: larger, with lift, glow and a light sweep — */
+.btn {
+  min-height: 50px; padding: 14px 26px; gap: 10px;
+  font-size: 16px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: 2px;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-out),
+              background-position 0.6s var(--ease-out), background-color 0.25s ease,
+              border-color 0.25s ease, color 0.25s ease;
+  will-change: transform;
+}
+.nav .btn { min-height: 44px; padding: 11px 20px; font-size: 15px; }
+.btn-primary {
+  background: linear-gradient(110deg, var(--color-accent) 0%, var(--color-accent) 40%,
+              var(--color-accent-400) 50%, var(--color-accent) 60%, var(--color-accent) 100%);
+  background-size: 260% 100%; background-position: 100% 0;
+  box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+.btn-primary:hover {
+  background: linear-gradient(110deg, var(--color-accent) 0%, var(--color-accent) 40%,
+              var(--color-accent-400) 50%, var(--color-accent) 60%, var(--color-accent) 100%);
+  background-size: 260% 100%; background-position: 0 0;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--color-accent) 75%, transparent);
+}
+.btn-secondary { background: color-mix(in srgb, var(--color-bg) 60%, transparent); }
+.btn-secondary:hover {
+  color: var(--color-accent); border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+.btn:active, .btn-primary:active, .btn-secondary:active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+
+/* — header: a branded bar rather than a plain row of links. A gradient
+     strip runs along the top, the links are set in the heading face as
+     pill tabs, and the bar compacts with a shadow once the page scrolls. — */
+.nav {
+  gap: 4px; padding-block: 18px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #fff 55%, transparent), transparent),
+    color-mix(in srgb, var(--color-bg) 82%, transparent) !important;
+  -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom-color: color-mix(in srgb, var(--color-accent) 14%, var(--color-divider)) !important;
+}
+.nav::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-400) 45%, var(--color-accent-2));
+  background-size: 200% 100%;
+  animation: sheen 10s linear infinite;
+}
+.nav-brand { margin-right: auto; }
+.nav-brand > span { font-size: 28px; }
+.nav-brand img { width: 38px; height: 38px; transition: transform 0.6s var(--ease-spring), width 0.3s, height 0.3s; }
+.nav-brand:hover img { transform: rotate(-12deg) scale(1.08); }
+.nav > a:not(.btn):not(.nav-brand) {
+  position: relative; padding: 9px 14px; border-radius: 999px;
+  font-family: var(--font-heading); font-weight: 600; font-size: 16px; line-height: 1;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  transition: color 0.2s ease, background-color 0.25s ease;
+}
+.nav > a:not(.btn):not(.nav-brand)::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  transform: scaleX(0); transform-origin: right; transition: transform 0.35s var(--ease-out);
+}
+.nav > a:not(.btn):not(.nav-brand):hover {
+  color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+.nav > a:not(.btn):not(.nav-brand):hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-product img { width: 20px; height: 20px; }
+.nav .btn { margin-left: 14px; border-radius: 999px; padding-inline: 22px 18px; }
+.nav .btn::after { content: "→"; font-family: var(--font-body); transition: transform 0.35s var(--ease-spring); }
+.nav .btn:hover::after { transform: translateX(4px); }
+@supports (animation-timeline: scroll()) {
+  .nav { animation: compact linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
+  .nav-brand img { animation: compact-mark linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
+  @keyframes compact {
+    to { padding-block: 10px; box-shadow: 0 10px 30px -14px color-mix(in srgb, var(--color-accent-900) 35%, transparent); }
+  }
+  @keyframes compact-mark { to { width: 32px; height: 32px; } }
+}
+@media (max-width: 880px) {
+  .nav { padding-block: 14px; gap: 6px 2px; }
+  .nav > a:not(.btn):not(.nav-brand) { padding: 8px 10px; font-size: 14px; }
+  .nav .btn { margin-left: auto; }
+}
+
+/* — hero: staggered load-in over a slowly drifting colour field — */
+/* The colour field sits on a fixed layer behind the whole page, so it stays
+   with the reader as they scroll. It drifts on its own, and where scroll
+   timelines exist it also travels across the page and shifts as you go. */
+body::before, body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  width: 70vmax; height: 70vmax; border-radius: 50%;
+  filter: blur(60px);
+}
+body::before {
+  top: -20vmax; right: -12vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+body::after {
+  top: 10vmax; right: -28vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-2) 30%, transparent), transparent);
+  animation: drift 22s ease-in-out -6s infinite alternate-reverse;
+}
+@keyframes drift {
+  0%   { translate: 0 0; scale: 1; }
+  50%  { translate: -6% 4%; scale: 1.08; }
+  100% { translate: 4% -3%; scale: 0.96; }
+}
+@supports (animation-timeline: scroll()) {
+  body::before {
+    animation: drift 18s ease-in-out infinite alternate, wander-a linear both;
+    animation-timeline: auto, scroll(root);
+  }
+  body::after {
+    animation: drift 22s ease-in-out -6s infinite alternate-reverse, wander-b linear both;
+    animation-timeline: auto, scroll(root);
+  }
+  @keyframes wander-a {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(-55vw, 35vh); }
+    100% { transform: translate(-10vw, 60vh); }
+  }
+  @keyframes wander-b {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(-20vw, 30vh); }
+    100% { transform: translate(-70vw, 10vh); }
+  }
+}
+.nav + div > section:first-child > * { animation: rise 0.9s var(--ease-out) both; }
+.nav + div > section:first-child > :nth-child(2) { animation-delay: 0.08s; }
+.nav + div > section:first-child > :nth-child(3) { animation-delay: 0.16s; }
+.nav + div > section:first-child > :nth-child(4) { animation-delay: 0.28s; }
+.nav + div > section:first-child > :nth-child(5) { animation-delay: 0.4s; }
+.nav + div > section:first-child > hr { animation-name: draw; }
+.nav + div > section:first-child h1 > span { display: block; animation: rise 1s var(--ease-out) both; }
+.nav + div > section:first-child h1 > span:nth-child(1) { animation-delay: 0.18s; }
+.nav + div > section:first-child h1 > span:nth-child(2) {
+  animation-delay: 0.3s;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-2-600) 50%, var(--color-accent) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: rise 1s var(--ease-out) 0.3s both, sheen 8s linear 1.3s infinite;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes draw { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+@keyframes sheen { to { background-position: -200% 0; } }
+
+/* — scroll reveals: each section's parts rise as they enter the view — */
+@supports (animation-timeline: view()) {
+  .nav + div > section:not(:first-child) > * {
+    animation: rise linear both;
+    animation-timeline: view(); animation-range: entry 0% cover 22%;
+  }
+  .nav + div > section:not(:first-child) > hr {
+    animation-name: draw; animation-range: entry 0% cover 30%;
+  }
+  .logo-strip li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 18%; }
+  /* A thin progress bar under the nav that fills as the page scrolls. */
+  .nav::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+    transform-origin: left; transform: scaleX(0);
+    animation: grow linear both; animation-timeline: scroll(root);
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+}
+
+/* — cards and tiles: an accent line runs across the top on hover — */
+.tile, #services > div > div, #method > div > div { position: relative; transition: transform 0.4s var(--ease-out); }
+.tile::before, #services > div > div::before, #method > div > div::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out);
+}
+.tile:hover, #services > div > div:hover, #method > div > div:hover { transform: translateY(-4px); }
+.tile:hover::before, #services > div > div:hover::before, #method > div > div:hover::before { transform: scaleX(1); }
+.card-link { transition: color 0.2s ease; }
+
+/* — logos: lift and colour on hover — */
+.logo-strip img { transition: transform 0.4s var(--ease-spring); }
+.logo-strip li:hover img { transform: translateY(-3px) scale(1.12); }
+
+/* — delivery chain: the arrows pulse along the line in sequence — */
+.chain > span { transition: background-color 0.25s ease, color 0.25s ease; }
+.chain > span:hover { background: var(--color-accent-2); color: var(--color-accent-900); }
+.chain > span + span::before { animation: flow 2.4s ease-in-out infinite; }
+.chain > span:nth-child(3)::before { animation-delay: 0.3s; }
+.chain > span:nth-child(4)::before { animation-delay: 0.6s; }
+.chain > span:nth-child(5)::before { animation-delay: 0.9s; }
+@keyframes flow {
+  0%, 60%, 100% { opacity: 0.5; transform: translate(-50%, -50%); }
+  30% { opacity: 1; transform: translate(-20%, -50%); }
+}
+
+/* — table rows and FAQ — */
+.table tbody tr { transition: background-color 0.2s ease; }
+.faq summary { transition: color 0.2s ease; }
+.faq summary:hover { color: var(--color-accent); }
+.faq summary::after { content: "+"; transition: transform 0.35s var(--ease-spring); }
+.faq details[open] summary::after { content: "+"; transform: rotate(45deg); }
+/* Animate the answer open and shut where the browser can size to auto. */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content {
+    block-size: 0; overflow: hidden; opacity: 0;
+    transition: block-size 0.4s var(--ease-out), opacity 0.3s ease, content-visibility 0.4s allow-discrete;
+  }
+  .faq details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+/* — inline links: arrow links nudge forward — */
+p:not(.crumbs) > a[href]:only-child { display: inline-block; transition: transform 0.3s var(--ease-out), color 0.2s ease; }
+p:not(.crumbs) > a[href]:only-child:hover { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+  .nav + div > section:first-child h1 > span:nth-child(2) { background-position: 0 0; }
+}
