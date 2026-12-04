@@ -8,5 +8,6 @@
   <url><loc>https://paperdrop.io/post-quantum-security/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paperdrop.io/pqscan/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paperdrop.io/blog/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://paperdrop.io/blog/post-quantum-tls-nginx/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://paperdrop.io/blog/post-quantum-tls-102-sites/</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
 </urlset>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog | Paperdrop</title>
-<meta name="description" content="Findings, measurements and tools from Paperdrop&#x27;s consulting work, starting with post-quantum readiness." />
+<meta name="description" content="Findings, measurements and how-to guides from Paperdrop&#x27;s consulting work, starting with post-quantum readiness." />
 <meta name="author" content="Paperdrop" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://paperdrop.io/blog/" />
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="Paperdrop" />
 <meta property="og:url" content="https://paperdrop.io/blog/" />
 <meta property="og:title" content="Paperdrop blog" />
-<meta property="og:description" content="Findings, measurements and tools from Paperdrop&#x27;s consulting work, starting with post-quantum readiness." />
+<meta property="og:description" content="Findings, measurements and how-to guides from Paperdrop&#x27;s consulting work, starting with post-quantum readiness." />
 <meta property="og:image" content="https://paperdrop.io/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_CA" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Paperdrop blog" />
-<meta name="twitter:description" content="Findings, measurements and tools from Paperdrop&#x27;s consulting work, starting with post-quantum readiness." />
+<meta name="twitter:description" content="Findings, measurements and how-to guides from Paperdrop&#x27;s consulting work, starting with post-quantum readiness." />
 <meta name="twitter:image" content="https://paperdrop.io/assets/og.png" />
 <meta name="theme-color" content="#f2f2f3" />
 <script type="application/ld+json">
@@ -37,6 +37,12 @@
     "url": "https://paperdrop.io/"
   },
   "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to enable post-quantum TLS in nginx",
+      "url": "https://paperdrop.io/blog/post-quantum-tls-nginx/",
+      "datePublished": "2026-12-04"
+    },
     {
       "@type": "BlogPosting",
       "headline": "How ready is the web for post-quantum encryption? We tested 102 major sites",
@@ -82,6 +88,11 @@
     <hr class="rule" />
     <div class="grid-cards">
       <div class="tile tile-lead">
+        <span class="step-no">4 Dec 2026</span>
+        <h3 class="h-card"><a class="card-link" href="/blog/post-quantum-tls-nginx/">How to enable post-quantum TLS in nginx</a></h3>
+        <p class="muted">nginx gets post-quantum key exchange (X25519MLKEM768) from OpenSSL 3.5, often by default. One popular setting turns it off, and older OpenSSL cannot do it at all. Tested steps to check, fix and verify.</p>
+      </div>
+      <div class="tile">
         <span class="step-no">4 Dec 2026</span>
         <h3 class="h-card"><a class="card-link" href="/blog/post-quantum-tls-102-sites/">How ready is the web for post-quantum encryption? We tested 102 major sites</a></h3>
         <p class="muted">We tested the HTTPS front door of 102 widely used sites for post-quantum key exchange. 68% already use it. Banks and government sites lag, and 14 sites do not support TLS 1.3 at all.</p>

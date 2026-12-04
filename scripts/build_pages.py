@@ -704,11 +704,191 @@ def pq_post():
     return page.replace('<meta property="og:type" content="website" />',
                         f'<meta property="og:type" content="article" />\n<meta property="article:published_time" content="{PQ_DATE}" />')
 
+# --------------------------------------------------------------------------
+# Blog: post-quantum TLS in nginx
+# --------------------------------------------------------------------------
+
+NG_SLUG = "post-quantum-tls-nginx"
+NG_PATH = f"/blog/{NG_SLUG}/"
+NG_TITLE = "How to enable post-quantum TLS in nginx"
+NG_DESC = ("nginx gets post-quantum key exchange (X25519MLKEM768) from OpenSSL 3.5, often by default. "
+           "One popular setting turns it off, and older OpenSSL cannot do it at all. Tested steps to check, fix and verify.")
+NG_DATE = "2026-12-04"
+NG_CONTACT_P = ('nginx is one server. Mail, VPNs, APIs, load balancers, cloud keys and code usually need the same work. '
+                'Our <a href="/post-quantum-security/">post-quantum security review</a> scans all of it, read-only, '
+                'and hands over a prioritised plan.')
+
+BLOG_POSTS = [  # newest first
+    (NG_PATH, NG_TITLE, NG_DESC, NG_DATE),
+    (PQ_PATH, PQ_TITLE, PQ_DESC, PQ_DATE),
+]
+
+def ng_post():
+    pre = ('style="background:var(--color-neutral-900);color:var(--color-neutral-100);padding:16px 18px;'
+           'overflow-x:auto;font-size:14px;line-height:22px;margin:12px 0 20px;white-space:pre"')
+    ld = {
+        "@context": "https://schema.org", "@type": "TechArticle",
+        "headline": NG_TITLE, "description": NG_DESC,
+        "datePublished": NG_DATE, "dateModified": NG_DATE,
+        "url": SITE + NG_PATH, "mainEntityOfPage": SITE + NG_PATH,
+        "image": SITE + "/assets/og.png",
+        "proficiencyLevel": "Intermediate",
+        "dependencies": "nginx, OpenSSL 3.5 or newer",
+        "author": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
+        "publisher": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
+        "about": ["nginx", "Post-quantum cryptography", "TLS 1.3", "X25519MLKEM768", "ML-KEM", "OpenSSL"],
+    }
+    body = f"""
+  <style>.how p code, .how td code, .how li code {{ font-size: 0.86em; }} .how .tag {{ white-space: nowrap; }}</style>
+  <article class="how">
+  <section class="hero">
+    <p class="crumbs"><a href="/">Paperdrop</a> / <a href="/blog/">Blog</a> / nginx</p>
+    <h1 class="h-display">Post-quantum TLS<br>in nginx.</h1>
+    <p class="lede">nginx gets post-quantum key exchange from OpenSSL. With OpenSSL 3.5 or newer it is on by default, unless your configuration turns it off, and one of the most widely copied TLS settings does exactly that. Here is how to check, fix and verify it, with every step tested.</p>
+    <p class="muted" style="margin-top:20px">4 December 2026 &middot; Paperdrop &middot; 6 minute read</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">01 &middot; The short answer</span>
+    <hr class="rule" />
+    <h2 class="h-section">Three situations</h2>
+      <div style="margin-top:24px">
+        <div class="table-scroll">
+        <table class="table">
+          <thead><tr><th>Your server</th><th>Result</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>OpenSSL 3.5 or newer, no <code>ssl_ecdh_curve</code> line</td><td><span class="tag tag-accent">Post-quantum</span></td><td>Nothing</td></tr>
+            <tr><td>OpenSSL 3.5 or newer, <code>ssl_ecdh_curve X25519:prime256v1:secp384r1;</code></td><td><span class="tag tag-neutral">Classical only</span></td><td>Change one line (step 2)</td></tr>
+            <tr><td>OpenSSL 3.0 to 3.4, for example Ubuntu 24.04</td><td><span class="tag tag-neutral">Classical only</span></td><td>Get OpenSSL 3.5 (step 3)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="body" style="max-width:72ch;margin-top:24px">The group you want is <strong>X25519MLKEM768</strong>: classical X25519 combined with ML-KEM-768 (NIST FIPS 203). Chrome, Edge, Firefox and Safari offer it by default. If the server accepts it, the connection is protected against traffic being recorded now and decrypted by a quantum computer later. In <a href="{PQ_PATH}">our test of 102 major websites</a>, 19 supported TLS 1.3 but not this group.</p>
+      </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">02 &middot; Step 1</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Check which OpenSSL nginx uses</h2>
+      <div>
+        <p class="body">Ask nginx, not the <code>openssl</code> command: they can differ.</p>
+        <pre {pre}>nginx -V 2>&amp;1 | grep -i openssl</pre>
+        <p class="body">On the official nginx Docker image this prints:</p>
+        <pre {pre}>built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)</pre>
+        <p class="body">The <em>running with</em> version is the one that counts. You need <strong>3.5 or newer</strong>. Debian 13 and the official nginx images (Debian and Alpine) have it. Ubuntu 24.04 LTS ships 3.0.13, which has no ML-KEM; skip to step 3 if that is you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">03 &middot; Step 2</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Find the setting that turns it off</h2>
+      <div>
+        <p class="body">Look for a groups or curves list anywhere in the configuration, including included files such as hardening snippets:</p>
+        <pre {pre}>grep -rnE "ssl_ecdh_curve|ssl_conf_command +Groups" /etc/nginx/</pre>
+        <p class="body">A line like this, common in configurations generated by the Mozilla SSL Configuration Generator and in hardening guides, limits nginx to classical groups:</p>
+        <pre {pre}>ssl_ecdh_curve X25519:prime256v1:secp384r1;</pre>
+        <p class="body">In our test, a server with this line negotiated plain X25519 with a browser-like client, and refused a client that offered only X25519MLKEM768. Fix it in one of two ways.</p>
+        <p class="body"><strong>Remove the line.</strong> OpenSSL 3.5&rsquo;s defaults already prefer X25519MLKEM768 and fall back to X25519 and the NIST curves for older clients.</p>
+        <p class="body"><strong>Or put the post-quantum group first</strong>, if your policy needs an explicit list:</p>
+        <pre {pre}>ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1;</pre>
+        <p class="body">Post-quantum key exchange needs TLS 1.3, so make sure <code>TLSv1.3</code> is in <code>ssl_protocols</code>. Then test and reload:</p>
+        <pre {pre}>nginx -t &amp;&amp; systemctl reload nginx</pre>
+        <p class="muted"><code>ssl_conf_command Groups X25519MLKEM768:X25519:prime256v1:secp384r1;</code> works the same way if you prefer to pass the setting straight to OpenSSL.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">04 &middot; Step 3</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">If your OpenSSL is older than 3.5</h2>
+      <div>
+        <p class="body">Adding X25519MLKEM768 will not work. On Ubuntu 24.04, <code>nginx -t</code> rejects it:</p>
+        <pre {pre}>[emerg] SSL_CTX_set1_curves_list("X25519MLKEM768:X25519:prime256v1:secp384r1")
+failed (SSL: error:0A080106:SSL routines::passed invalid argument:
+group 'X25519MLKEM768' cannot be set)
+nginx: configuration file /etc/nginx/nginx.conf test failed</pre>
+        <p class="body">That failure is safe: nginx keeps running on the old configuration, as long as you always run <code>nginx -t</code> before reloading. The <code>?X25519MLKEM768</code> spelling, which tells newer OpenSSL to skip a group it does not know, is rejected by OpenSSL 3.0 too.</p>
+        <p class="body">Your options, in order of preference:</p>
+        <ol class="plain-list" style="list-style:decimal;padding-left:20px">
+          <li>Move to an operating system release with OpenSSL 3.5, such as Debian 13.</li>
+          <li>Run nginx from the official Docker image, which carries its own OpenSSL 3.5.</li>
+          <li>Terminate TLS at a load balancer or CDN that already supports X25519MLKEM768, and keep nginx behind it.</li>
+        </ol>
+        <p class="body">Building nginx against a separately installed OpenSSL also works, but you then own its security updates. Avoid it unless you already do that.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">05 &middot; Step 4</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Verify it from outside</h2>
+      <div>
+        <p class="body">With OpenSSL 3.5 or newer on your own machine, offer only the post-quantum group:</p>
+        <pre {pre}>openssl s_client -connect example.com:443 -groups X25519MLKEM768 &lt;/dev/null 2&gt;/dev/null \\
+  | grep "Negotiated TLS1.3 group"</pre>
+        <p class="body">A post-quantum server answers <code>Negotiated TLS1.3 group: X25519MLKEM768</code>. A classical-only server ends the handshake with <code>alert handshake failure</code>.</p>
+        <p class="body">In Chrome or Edge, open the developer tools, choose <strong>Security</strong>, and look at the connection: it names the key exchange, which should be X25519MLKEM768.</p>
+        <p class="body">Or check the whole domain, mail servers included, with <a href="/pqscan/">pqscan</a>, our free open-source scanner:</p>
+        <pre {pre}>pqscan example.com</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">06 &middot; Good to know</span>
+    <hr class="rule" />
+    <div class="faq">
+      <details>
+        <summary>My site is behind a CDN or load balancer</summary>
+        <p>Visitors negotiate with whatever terminates TLS first. If that is a CDN or a cloud load balancer, its settings decide, not nginx&rsquo;s. Many CDNs already offer X25519MLKEM768; cloud load balancers often need a newer TLS policy chosen explicitly. Fix nginx as well for the connection between them.</p>
+      </details>
+      <details>
+        <summary>nginx as a client to HTTPS back ends</summary>
+        <p>When nginx proxies to an HTTPS upstream, that connection follows the same rules on the nginx side. With OpenSSL 3.5 the defaults already offer X25519MLKEM768; to set the list explicitly, use <code>proxy_ssl_conf_command Groups X25519MLKEM768:X25519;</code> (nginx 1.19.4 or newer). The back end has to support it too.</p>
+      </details>
+      <details>
+        <summary>Do I need new certificates?</summary>
+        <p>No. This change protects the key exchange, which is what recorded traffic depends on. Your RSA or ECDSA certificate keeps working. Post-quantum (ML-DSA) certificates are a later, separate step, once certificate authorities and browsers support them.</p>
+      </details>
+      <details>
+        <summary>Will old clients break?</summary>
+        <p>No. Clients that do not offer X25519MLKEM768 negotiate X25519 or a NIST curve exactly as before, as long as those stay in the list. Keep TLS 1.2 enabled if you still serve clients that need it.</p>
+      </details>
+      <details>
+        <summary>How we tested</summary>
+        <p>On 4 December 2026 we ran the official nginx 1.31.10 Docker image (Debian 13, OpenSSL 3.5.9) with the default settings, the Mozilla-style <code>ssl_ecdh_curve</code> line, and both fixes, and connected with OpenSSL 3.6 offering a browser-like list and X25519MLKEM768 alone. We repeated the configuration tests on Ubuntu 24.04&rsquo;s nginx package (OpenSSL 3.0.13).</p>
+      </details>
+    </div>
+  </section>
+  </article>
+{contact_block("07", "Beyond the web server", NG_CONTACT_P)}"""
+    page = head(f"{NG_TITLE} | Paperdrop", NG_DESC, NG_PATH, ld, og_title=NG_TITLE) + NAV + body + footer()
+    return page.replace('<meta property="og:type" content="website" />',
+                        f'<meta property="og:type" content="article" />\n<meta property="article:published_time" content="{NG_DATE}" />')
+
 def blog_index():
     path = "/blog/"
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Paperdrop blog", "url": SITE + path,
           "publisher": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
-          "blogPost": [{"@type": "BlogPosting", "headline": PQ_TITLE, "url": SITE + PQ_PATH, "datePublished": PQ_DATE}]}
+          "blogPost": [{"@type": "BlogPosting", "headline": t, "url": SITE + p, "datePublished": d} for p, t, _, d in BLOG_POSTS]}
+    def nice(d):
+        y, m, day = d.split("-")
+        return f"{int(day)} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(m) - 1]} {y}"
+    tiles = "\n".join(f'''      <div class="{'tile tile-lead' if i == 0 else 'tile'}">
+        <span class="step-no">{nice(d)}</span>
+        <h3 class="h-card"><a class="card-link" href="{p}">{esc(t)}</a></h3>
+        <p class="muted">{esc(desc)}</p>
+      </div>''' for i, (p, t, desc, d) in enumerate(BLOG_POSTS))
     body = f"""
   <section class="hero">
     <p class="crumbs"><a href="/">Paperdrop</a> / Blog</p>
@@ -720,15 +900,11 @@ def blog_index():
     <span class="kicker">Posts</span>
     <hr class="rule" />
     <div class="grid-cards">
-      <div class="tile tile-lead">
-        <span class="step-no">4 Dec 2026</span>
-        <h3 class="h-card"><a class="card-link" href="{PQ_PATH}">{esc(PQ_TITLE)}</a></h3>
-        <p class="muted">{esc(PQ_DESC)}</p>
-      </div>
+{tiles}
     </div>
   </section>
 """
-    return head("Blog | Paperdrop", "Findings, measurements and tools from Paperdrop's consulting work, starting with post-quantum readiness.",
+    return head("Blog | Paperdrop", "Findings, measurements and how-to guides from Paperdrop's consulting work, starting with post-quantum readiness.",
                 path, ld, og_title="Paperdrop blog") + NAV + body + footer()
 
 # --------------------------------------------------------------------------
@@ -899,4 +1075,5 @@ if __name__ == "__main__":
     write("404.html", not_found_page())
     write("pqscan/index.html", pqscan_page())
     write("blog/index.html", blog_index())
+    write(f"blog/{NG_SLUG}/index.html", ng_post())
     write(f"blog/{PQ_SLUG}/index.html", pq_post())
