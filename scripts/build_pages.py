@@ -78,6 +78,7 @@ FOOTER_LINKS = [
     ("/process-automation/", "Process automation"),
     ("/consulting-training/", "Consulting &amp; training"),
     ("/pune/", "Pune"),
+    ("/blog/", "Blog"),
     ("/#faq", "FAQ"),
     ("/#beredo", "Beredo"),
     ("/#careers", "Careers"),
@@ -446,6 +447,257 @@ def not_found_page():
     return page.replace('<meta name="robots" content="index, follow, max-image-preview:large" />', '<meta name="robots" content="noindex, follow" />')
 
 # --------------------------------------------------------------------------
+# Blog
+# --------------------------------------------------------------------------
+
+PQ_SLUG = "post-quantum-tls-102-sites"
+PQ_PATH = f"/blog/{PQ_SLUG}/"
+PQ_TITLE = "How ready is the web for post-quantum encryption? We tested 102 major sites"
+PQ_DESC = ("We tested the HTTPS front door of 102 widely used sites for post-quantum key exchange. "
+           "68% already use it. Banks and government sites lag, and 14 sites do not support TLS 1.3 at all.")
+PQ_DATE = "2026-12-04"
+PQSCAN = "https://github.com/paperdropio/pqscan"
+
+VERDICT_LABEL = {"ready": "Post-quantum", "upgradeable": "TLS 1.3, classical only", "legacy": "No TLS 1.3"}
+VERDICT_COLOR = {"ready": "var(--color-accent-700)", "upgradeable": "var(--color-accent-2-400)", "legacy": "var(--color-neutral-500)"}
+VERDICT_ORDER = ["ready", "upgradeable", "legacy"]
+
+def pq_data():
+    return json.loads((ROOT / "blog" / PQ_SLUG / "data.json").read_text(encoding="utf-8"))
+
+def pq_chart(sites):
+    """Stacked bars per category: post-quantum, TLS 1.3 only, no TLS 1.3."""
+    cats = {}
+    for r in sites:
+        cats.setdefault(r["category"], {v: 0 for v in VERDICT_ORDER})[r["verdict"]] += 1
+    order = sorted(cats, key=lambda c: -cats[c]["ready"] / sum(cats[c].values()))
+    total_row = {v: sum(c[v] for c in cats.values()) for v in VERDICT_ORDER}
+    rows = [(f"All {len(sites)} sites", total_row)] + [(c, cats[c]) for c in order]
+    W, label_w, bar_w, row_h = 760, 190, 450, 34
+    H = 44 + len(rows) * row_h
+    out = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-labelledby="pqchart-t" style="max-width:{W}px;display:block">',
+           '<title id="pqchart-t">Share of sites with post-quantum key exchange, by category</title>']
+    x = label_w
+    for v in VERDICT_ORDER:  # legend
+        out.append(f'<rect x="{x}" y="6" width="12" height="12" fill="{VERDICT_COLOR[v]}"/>'
+                   f'<text x="{x + 18}" y="16" font-size="13" fill="currentColor">{VERDICT_LABEL[v]}</text>')
+        x += 18 + len(VERDICT_LABEL[v]) * 7 + 22
+    for i, (name, c) in enumerate(rows):
+        y = 38 + i * row_h
+        total = sum(c.values())
+        weight = ' font-weight="700"' if i == 0 else ""
+        out.append(f'<text x="0" y="{y + 17}" font-size="14"{weight} fill="currentColor">{esc(name)}</text>')
+        x = label_w
+        for v in VERDICT_ORDER:
+            w = bar_w * c[v] / total
+            if w:
+                out.append(f'<rect x="{x:.1f}" y="{y + 3}" width="{w:.1f}" height="20" fill="{VERDICT_COLOR[v]}">'
+                           f'<title>{VERDICT_LABEL[v]}: {c[v]} of {total}</title></rect>')
+            x += w
+        pct = round(100 * c["ready"] / total)
+        out.append(f'<text x="{label_w + bar_w + 12}" y="{y + 17}" font-size="14"{weight} fill="currentColor">{c["ready"]} of {total} ({pct}%)</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+def pq_table(sites):
+    rows = []
+    for r in sorted(sites, key=lambda r: (VERDICT_ORDER.index(r["verdict"]), r["category"], r["site"])):
+        old = any(v in ("TLS 1.0", "TLS 1.1") for v in r["tls_versions"])
+        tag = "tag-accent" if r["verdict"] == "ready" else "tag-neutral"
+        rows.append(
+            f'          <tr><td>{esc(r["site"])}</td><td>{esc(r["category"])}</td>'
+            f'<td><span class="tag {tag}">{VERDICT_LABEL[r["verdict"]]}</span></td>'
+            f'<td>{esc(r["negotiated_group"])}</td>'
+            f'<td>{esc(", ".join(r["tls_versions"]))}{" <strong>(old TLS)</strong>" if old else ""}</td>'
+            f'<td>{esc(r["certificate_key"])}</td></tr>')
+    return "\n".join(rows)
+
+def and_list(xs):
+    xs = list(xs)
+    if len(xs) <= 1:
+        return "".join(xs)
+    return ", ".join(xs[:-1]) + " and " + xs[-1]
+
+PQ_CONTACT_H = "Check your whole estate"
+PQ_CONTACT_P = ("We run post-quantum readiness reviews across domains, networks, cloud accounts and code, and hand over "
+                "a prioritised plan your team can act on. Tell us what you run and we will say where we would start.")
+
+def pq_post():
+    d = pq_data()
+    sites = d["sites"]
+    n = len(sites)
+    def count(f):
+        return sum(1 for r in sites if f(r))
+    def by(v, cat=None):
+        return sorted(r["site"] for r in sites if r["verdict"] == v and (cat is None or r["category"] == cat))
+    ready = count(lambda r: r["verdict"] == "ready")
+    upg = count(lambda r: r["verdict"] == "upgradeable")
+    legacy = count(lambda r: r["verdict"] == "legacy")
+    old = count(lambda r: any(v in ("TLS 1.0", "TLS 1.1") for v in r["tls_versions"]))
+    rsa = count(lambda r: r["certificate_key"].startswith("RSA"))
+    big_names = by("upgradeable", "Tech & cloud") + by("upgradeable", "Shopping & travel") + by("upgradeable", "Social & media")
+    ld = {
+      "@context": "https://schema.org", "@type": "BlogPosting",
+      "headline": PQ_TITLE, "description": PQ_DESC,
+      "datePublished": PQ_DATE, "dateModified": PQ_DATE,
+      "url": SITE + PQ_PATH, "mainEntityOfPage": SITE + PQ_PATH,
+      "image": SITE + "/assets/og.png",
+      "author": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
+      "publisher": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
+      "about": ["Post-quantum cryptography", "TLS", "ML-KEM", "X25519MLKEM768"],
+    }
+    contact = contact_block("07")
+    contact = contact.replace("Describe the process", PQ_CONTACT_H)
+    contact = contact.replace("Tell us about the workflow that costs you the most time, through the contact form. "
+                              "We will reply with what we would look at first, and whether a review is worth your money.", PQ_CONTACT_P)
+    body = f"""
+  <article>
+  <section class="hero">
+    <p class="crumbs"><a href="/">Paperdrop</a> / <a href="/blog/">Blog</a> / Post-quantum</p>
+    <h1 class="h-display">{ready} of {n} major sites<br>are already quantum-safe.</h1>
+    <p class="lede">We tested the HTTPS front door of {n} widely used websites for post-quantum key exchange, the protection against traffic being recorded today and decrypted by a quantum computer later. {round(100 * ready / n)}% already use it. Banks and government sites lag behind, and {legacy} sites do not support TLS 1.3 at all.</p>
+    <p class="muted" style="margin-top:20px">4 December 2026 &middot; Paperdrop &middot; measured with <a href="{PQSCAN}">pqscan</a>, free and open source</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">01 &middot; Why it matters</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Harvest now, decrypt later</h2>
+      <div>
+        <p class="body">Almost every encrypted connection on the internet agrees its keys with elliptic-curve cryptography such as X25519. A large quantum computer would break that. Nobody has one yet, but traffic can be recorded today and decrypted once someone does, so anything that must stay secret for years is already exposed.</p>
+        <p class="body">The fix exists and is standardised: <strong>ML-KEM</strong> (NIST FIPS 203), used in a hybrid with X25519 called <strong>X25519MLKEM768</strong>. Current versions of Chrome, Edge, Firefox and Safari offer it by default, as do OpenSSL 3.5, Go and BoringSSL. A connection is only protected if the server accepts it too. That is what we measured.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">02 &middot; Results</span>
+    <hr class="rule" />
+    <div class="grid-cards">
+      <div class="tile tile-lead"><span class="step-no">{ready}</span><h3 class="h-step">Post-quantum</h3><p class="muted">Chose X25519MLKEM768 when offered it alongside classical groups, as a browser offers. Every site that accepted it also preferred it.</p></div>
+      <div class="tile"><span class="step-no">{upg}</span><h3 class="h-step">TLS 1.3, classical only</h3><p class="muted">Modern TLS but no post-quantum group. Usually a configuration or software-version change away.</p></div>
+      <div class="tile"><span class="step-no">{legacy}</span><h3 class="h-step">No TLS 1.3</h3><p class="muted">Post-quantum key exchange needs TLS 1.3, so these need a software or load-balancer upgrade first.</p></div>
+      <div class="tile"><span class="step-no">{old}</span><h3 class="h-step">Still accept TLS 1.0 or 1.1</h3><p class="muted">Deprecated since 2021 (RFC 8996). Some very large sites keep them on for old devices.</p></div>
+    </div>
+    <div style="margin-top:48px;color:var(--color-text)">
+{pq_chart(sites)}
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">03 &middot; What stood out</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Who is ahead, and who is not</h2>
+      <div>
+        <p class="body"><strong>Social media, shopping and news lead.</strong> Most of these sites sit behind large CDNs and load balancers that switched post-quantum key exchange on, so many site owners got it without changing anything themselves.</p>
+        <p class="body"><strong>Banks and payments are split.</strong> {and_list(by("ready", "Banks & payments"))} are post-quantum. {and_list(by("upgradeable", "Banks & payments"))} support TLS 1.3 without it, and {and_list(by("legacy", "Banks & payments"))} do not offer TLS 1.3 at all. These are the organisations whose data most needs to stay confidential for years.</p>
+        <p class="body"><strong>Search portals and government sites trail.</strong> Of the search portals, only {and_list(by("ready", "Search & portals"))} are post-quantum. Of the ten government and international sites, only {and_list(by("ready", "Government & orgs"))} are, although governments set the migration deadlines for everyone else. One, un.org, still chose RSA key exchange, which has no forward secrecy, when offered a modern browser&rsquo;s settings.</p>
+        <p class="body"><strong>Big names without it yet</strong> include {and_list(big_names)}. All of them support TLS 1.3, so the step is small.</p>
+        <p class="body"><strong>The groups in use are converging.</strong> Every post-quantum site accepted X25519MLKEM768. A few also accepted SecP256r1MLKEM768, MLKEM1024 or SecP384r1MLKEM1024.</p>
+        <p class="body"><strong>Certificates are still classical everywhere</strong>, as expected: {rsa} sites use RSA certificate keys and the rest ECDSA. Public certificate authorities do not issue post-quantum (ML-DSA) certificates yet, so key exchange is the part that can and should be fixed now.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">04 &middot; What it means for you</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Your front door is not your estate</h2>
+      <div>
+        <p class="body">A website behind a major CDN may already be post-quantum. The rest of an organisation usually is not: mail servers, VPNs, APIs, internal services, databases, the load balancers in front of them, and the keys and certificates in cloud accounts. That is where long-lived data travels.</p>
+        <p class="body">The order of work is the same for everyone:</p>
+        <ol class="plain-list" style="list-style:decimal;padding-left:20px">
+          <li>Inventory where classical key exchange and RSA are used, including in code and infrastructure as code.</li>
+          <li>Enable X25519MLKEM768 wherever TLS 1.3 already runs. It is often a setting or a library upgrade.</li>
+          <li>Upgrade what cannot do TLS 1.3, and turn off TLS 1.0 and 1.1 on the way.</li>
+          <li>Plan the move of signatures and certificates to ML-DSA (FIPS 204) as certificate authorities and clients support it.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">05 &middot; Try it yourself</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">pqscan is free and open source</h2>
+      <div>
+        <p class="body">Every number on this page came from <a href="{PQSCAN}">pqscan</a>, the scanner we built for our post-quantum readiness reviews. It checks a domain&rsquo;s web and mail servers, whole networks, AWS, Azure and Google Cloud accounts, and source code, and writes a one-page summary or a client-ready PDF. It is a single program with nothing else to install.</p>
+        <pre style="background:var(--color-neutral-900);color:var(--color-neutral-100);padding:16px 18px;overflow-x:auto;font-size:14px;line-height:22px;margin:20px 0">./pqscan yourdomain.com
+./pqscan -pdf report.pdf yourdomain.com
+./pqscan -net 10.0.0.0/24
+./pqscan -code ./src</pre>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+          <a class="btn btn-primary" href="{PQSCAN}/releases/latest" style="color:var(--color-bg)">Download pqscan</a>
+          <a class="btn btn-secondary" href="{PQSCAN}">Source on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">06 &middot; All results</span>
+    <hr class="rule" />
+    <div class="faq">
+      <details>
+        <summary>Every site we tested ({n})</summary>
+        <div class="table-scroll" style="padding-bottom:24px">
+        <table class="table">
+          <thead><tr><th>Site</th><th>Category</th><th>Result</th><th>Key exchange chosen</th><th>TLS versions accepted</th><th>Certificate key</th></tr></thead>
+          <tbody>
+{pq_table(sites)}
+          </tbody>
+        </table>
+        </div>
+        <p>Raw data: <a href="{PQ_PATH}data.json">data.json</a>.</p>
+      </details>
+      <details>
+        <summary>How we tested</summary>
+        <p>On {PQ_DATE}, from Pune, India, pqscan v0.1.0 connected to port 443 of each site&rsquo;s main domain. It first offered what a current browser offers, then offered each post-quantum group (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, MLKEM1024), each classical group and each TLS version on its own, and recorded what the server accepted. A sample of results, both post-quantum and not, was cross-checked with OpenSSL 3.6, and agreed. Only TLS handshakes were made: no pages were crawled and nothing was logged in to.</p>
+      </details>
+      <details>
+        <summary>Limits of this snapshot</summary>
+        <p>This is the main web address only, from one location on one day. Large sites serve traffic from many edges and can answer differently by region or over time, and their subdomains, apps, APIs and mail servers can differ from the front page. The list is our own selection of widely used services across categories, not a formal ranking. Corrections are welcome at <a href="mailto:hello@paperdrop.io">hello@paperdrop.io</a>.</p>
+      </details>
+    </div>
+  </section>
+  </article>
+{contact}"""
+    page = head(f"{PQ_TITLE} | Paperdrop", PQ_DESC, PQ_PATH, ld, og_title=PQ_TITLE) + NAV + body + footer()
+    return page.replace('<meta property="og:type" content="website" />',
+                        f'<meta property="og:type" content="article" />\n<meta property="article:published_time" content="{PQ_DATE}" />')
+
+def blog_index():
+    path = "/blog/"
+    ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Paperdrop blog", "url": SITE + path,
+          "publisher": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
+          "blogPost": [{"@type": "BlogPosting", "headline": PQ_TITLE, "url": SITE + PQ_PATH, "datePublished": PQ_DATE}]}
+    body = f"""
+  <section class="hero">
+    <p class="crumbs"><a href="/">Paperdrop</a> / Blog</p>
+    <h1 class="h-display">Notes from<br>the work.</h1>
+    <p class="lede">Findings, measurements and tools from our consulting work.</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">Posts</span>
+    <hr class="rule" />
+    <div class="grid-cards">
+      <div class="tile tile-lead">
+        <span class="step-no">4 Dec 2026</span>
+        <h3 class="h-card"><a class="card-link" href="{PQ_PATH}">{esc(PQ_TITLE)}</a></h3>
+        <p class="muted">{esc(PQ_DESC)}</p>
+      </div>
+    </div>
+  </section>
+"""
+    return head("Blog | Paperdrop", "Findings, measurements and tools from Paperdrop's consulting work, starting with post-quantum readiness.",
+                path, ld, og_title="Paperdrop blog") + NAV + body + footer()
+
+# --------------------------------------------------------------------------
 
 def write(rel, content):
     p = ROOT / rel
@@ -459,3 +711,5 @@ if __name__ == "__main__":
     for slug, L in LOCATIONS.items():
         write(f"{slug}/index.html", location_page(slug, L))
     write("404.html", not_found_page())
+    write("blog/index.html", blog_index())
+    write(f"blog/{PQ_SLUG}/index.html", pq_post())

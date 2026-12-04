@@ -1,0 +1,1490 @@
+{
+ "scanned": "2026-12-04",
+ "vantage_point": "Pune, India",
+ "tool": "pqscan v0.1.0 (https://github.com/paperdropio/pqscan)",
+ "method": "HTTPS on port 443 of each site's main domain. Each post-quantum group, classical group and TLS version offered on its own. Selected results cross-checked with OpenSSL 3.6.",
+ "sites": [
+  {
+   "category": "Banks & payments",
+   "site": "americanexpress.com",
+   "host": "americanexpress.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "bankofamerica.com",
+   "host": "bankofamerica.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "barclays.co.uk",
+   "host": "barclays.co.uk",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "chase.com",
+   "host": "chase.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "citi.com",
+   "host": "citi.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "coinbase.com",
+   "host": "coinbase.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "hdfcbank.com",
+   "host": "hdfcbank.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "hsbc.com",
+   "host": "hsbc.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-256",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "icicibank.com",
+   "host": "icicibank.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "mastercard.com",
+   "host": "mastercard.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-256",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "paypal.com",
+   "host": "paypal.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "rbc.com",
+   "host": "rbc.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "sbi.co.in",
+   "host": "sbi.co.in",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "stripe.com",
+   "host": "stripe.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "visa.com",
+   "host": "visa.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Banks & payments",
+   "site": "wellsfargo.com",
+   "host": "wellsfargo.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "australia.gov.au",
+   "host": "australia.gov.au",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "canada.ca",
+   "host": "canada.ca",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2",
+    "TLS 1.1"
+   ],
+   "negotiated_group": "P-256",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "europa.eu",
+   "host": "europa.eu",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "gov.uk",
+   "host": "gov.uk",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "india.gov.in",
+   "host": "india.gov.in",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "irs.gov",
+   "host": "irs.gov",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-384",
+   "pq_groups": [],
+   "certificate_key": "RSA 4096"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "nasa.gov",
+   "host": "nasa.gov",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "un.org",
+   "host": "un.org",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2",
+    "TLS 1.1"
+   ],
+   "negotiated_group": "RSA (no key exchange group)",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "usa.gov",
+   "host": "usa.gov",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 4096"
+  },
+  {
+   "category": "Government & orgs",
+   "site": "who.int",
+   "host": "who.int",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "News",
+   "site": "bbc.co.uk",
+   "host": "bbc.co.uk",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "bloomberg.com",
+   "host": "bloomberg.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "cnn.com",
+   "host": "cnn.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-384"
+  },
+  {
+   "category": "News",
+   "site": "espn.com",
+   "host": "espn.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "forbes.com",
+   "host": "forbes.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "ndtv.com",
+   "host": "ndtv.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "News",
+   "site": "nytimes.com",
+   "host": "nytimes.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "reuters.com",
+   "host": "reuters.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-256",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "theguardian.com",
+   "host": "theguardian.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "timesofindia.indiatimes.com",
+   "host": "timesofindia.indiatimes.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "washingtonpost.com",
+   "host": "washingtonpost.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "News",
+   "site": "wsj.com",
+   "host": "wsj.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Search & portals",
+   "site": "baidu.com",
+   "host": "baidu.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-256",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Search & portals",
+   "site": "bing.com",
+   "host": "bing.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-521",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Search & portals",
+   "site": "duckduckgo.com",
+   "host": "duckduckgo.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Search & portals",
+   "site": "google.com",
+   "host": "google.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Search & portals",
+   "site": "msn.com",
+   "host": "msn.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-521",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Search & portals",
+   "site": "naver.com",
+   "host": "naver.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Search & portals",
+   "site": "yahoo.com",
+   "host": "yahoo.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Search & portals",
+   "site": "yandex.ru",
+   "host": "yandex.ru",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "airbnb.com",
+   "host": "airbnb.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "aliexpress.com",
+   "host": "aliexpress.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "amazon.com",
+   "host": "amazon.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "bestbuy.com",
+   "host": "bestbuy.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "booking.com",
+   "host": "booking.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "doordash.com",
+   "host": "doordash.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "ebay.com",
+   "host": "ebay.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "etsy.com",
+   "host": "etsy.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "expedia.com",
+   "host": "expedia.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "flipkart.com",
+   "host": "flipkart.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "ikea.com",
+   "host": "ikea.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "shopify.com",
+   "host": "shopify.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "target.com",
+   "host": "target.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "tripadvisor.com",
+   "host": "tripadvisor.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "uber.com",
+   "host": "uber.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Shopping & travel",
+   "site": "walmart.com",
+   "host": "walmart.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "facebook.com",
+   "host": "facebook.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "imdb.com",
+   "host": "imdb.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "instagram.com",
+   "host": "instagram.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "linkedin.com",
+   "host": "linkedin.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "medium.com",
+   "host": "medium.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "netflix.com",
+   "host": "netflix.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "pinterest.com",
+   "host": "pinterest.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "quora.com",
+   "host": "quora.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "reddit.com",
+   "host": "reddit.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "spotify.com",
+   "host": "spotify.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "tiktok.com",
+   "host": "tiktok.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "tumblr.com",
+   "host": "tumblr.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "twitch.tv",
+   "host": "twitch.tv",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "whatsapp.com",
+   "host": "whatsapp.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Social & media",
+   "site": "x.com",
+   "host": "x.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Social & media",
+   "site": "youtube.com",
+   "host": "youtube.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "adobe.com",
+   "host": "adobe.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "anthropic.com",
+   "host": "anthropic.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "apple.com",
+   "host": "apple.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "atlassian.com",
+   "host": "atlassian.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "cisco.com",
+   "host": "cisco.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "cloudflare.com",
+   "host": "cloudflare.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "docker.com",
+   "host": "docker.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "dropbox.com",
+   "host": "dropbox.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "github.com",
+   "host": "github.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "gitlab.com",
+   "host": "gitlab.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "ibm.com",
+   "host": "ibm.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "microsoft.com",
+   "host": "microsoft.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "mozilla.org",
+   "host": "mozilla.org",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "notion.so",
+   "host": "notion.so",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "nvidia.com",
+   "host": "nvidia.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2"
+   ],
+   "negotiated_group": "P-256",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "openai.com",
+   "host": "openai.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "oracle.com",
+   "host": "oracle.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "MLKEM1024"
+   ],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "salesforce.com",
+   "host": "salesforce.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "samsung.com",
+   "host": "samsung.com",
+   "verdict": "legacy",
+   "tls_versions": [
+    "TLS 1.2",
+    "TLS 1.1",
+    "TLS 1.0"
+   ],
+   "negotiated_group": "P-256",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "slack.com",
+   "host": "slack.com",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "RSA 2048"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "stackoverflow.com",
+   "host": "stackoverflow.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "wikipedia.org",
+   "host": "wikipedia.org",
+   "verdict": "upgradeable",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "wordpress.com",
+   "host": "wordpress.com",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256"
+  },
+  {
+   "category": "Tech & cloud",
+   "site": "zoom.us",
+   "host": "zoom.us",
+   "verdict": "ready",
+   "tls_versions": [
+    "TLS 1.3",
+    "TLS 1.2"
+   ],
+   "negotiated_group": "X25519MLKEM768",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA 2048"
+  }
+ ]
+}

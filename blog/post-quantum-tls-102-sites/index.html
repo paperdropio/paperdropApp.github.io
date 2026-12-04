@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How ready is the web for post-quantum encryption? We tested 102 major sites | Paperdrop</title>
+<meta name="description" content="We tested the HTTPS front door of 102 widely used sites for post-quantum key exchange. 68% already use it. Banks and government sites lag, and 14 sites do not support TLS 1.3 at all." />
+<meta name="author" content="Paperdrop" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://paperdrop.io/blog/post-quantum-tls-102-sites/" />
+<link rel="icon" type="image/png" href="/assets/mark.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-04" />
+<meta property="og:site_name" content="Paperdrop" />
+<meta property="og:url" content="https://paperdrop.io/blog/post-quantum-tls-102-sites/" />
+<meta property="og:title" content="How ready is the web for post-quantum encryption? We tested 102 major sites" />
+<meta property="og:description" content="We tested the HTTPS front door of 102 widely used sites for post-quantum key exchange. 68% already use it. Banks and government sites lag, and 14 sites do not support TLS 1.3 at all." />
+<meta property="og:image" content="https://paperdrop.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_CA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How ready is the web for post-quantum encryption? We tested 102 major sites" />
+<meta name="twitter:description" content="We tested the HTTPS front door of 102 widely used sites for post-quantum key exchange. 68% already use it. Banks and government sites lag, and 14 sites do not support TLS 1.3 at all." />
+<meta name="twitter:image" content="https://paperdrop.io/assets/og.png" />
+<meta name="theme-color" content="#f2f2f3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How ready is the web for post-quantum encryption? We tested 102 major sites",
+  "description": "We tested the HTTPS front door of 102 widely used sites for post-quantum key exchange. 68% already use it. Banks and government sites lag, and 14 sites do not support TLS 1.3 at all.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "url": "https://paperdrop.io/blog/post-quantum-tls-102-sites/",
+  "mainEntityOfPage": "https://paperdrop.io/blog/post-quantum-tls-102-sites/",
+  "image": "https://paperdrop.io/assets/og.png",
+  "author": {
+    "@id": "https://paperdrop.io/#organization",
+    "@type": "ProfessionalService",
+    "name": "Paperdrop",
+    "url": "https://paperdrop.io/"
+  },
+  "publisher": {
+    "@id": "https://paperdrop.io/#organization",
+    "@type": "ProfessionalService",
+    "name": "Paperdrop",
+    "url": "https://paperdrop.io/"
+  },
+  "about": [
+    "Post-quantum cryptography",
+    "TLS",
+    "ML-KEM",
+    "X25519MLKEM768"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/industry.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<nav id="top" class="nav" style="position:sticky;top:0;z-index:20;background:var(--color-bg);border-bottom:1px solid var(--color-divider);padding-inline:max(24px, calc((100% - 1160px) / 2 + 24px))">
+  <a class="nav-brand" href="/" aria-label="Paperdrop — home" style="display:flex;align-items:center;gap:10px;letter-spacing:0.05em;text-transform:uppercase;font-size:26px">
+    <img src="/assets/mark-68.png" alt="" width="34" height="34" style="display:block;object-fit:contain" />
+    <span><span style="color:var(--color-accent)">Paper</span><span style="color:var(--color-accent-2-700)">drop</span></span>
+  </a>
+  <a href="/#services">Services</a>
+  <a href="/#ai">AI capability</a>
+  <a href="/#method">Method</a>
+  <a href="/#about">About</a>
+  <a class="nav-product" href="/#beredo"><img src="/assets/logos/beredo.svg" alt="" width="18" height="18" />Beredo</a>
+  <a href="/#careers">Careers</a>
+  <a class="btn btn-primary" href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener" style="color:var(--color-bg)">Contact us</a>
+</nav>
+
+<div class="wrap">
+
+  <article>
+  <section class="hero">
+    <p class="crumbs"><a href="/">Paperdrop</a> / <a href="/blog/">Blog</a> / Post-quantum</p>
+    <h1 class="h-display">69 of 102 major sites<br>are already quantum-safe.</h1>
+    <p class="lede">We tested the HTTPS front door of 102 widely used websites for post-quantum key exchange, the protection against traffic being recorded today and decrypted by a quantum computer later. 68% already use it. Banks and government sites lag behind, and 14 sites do not support TLS 1.3 at all.</p>
+    <p class="muted" style="margin-top:20px">4 December 2026 &middot; Paperdrop &middot; measured with <a href="https://github.com/paperdropio/pqscan">pqscan</a>, free and open source</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">01 &middot; Why it matters</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Harvest now, decrypt later</h2>
+      <div>
+        <p class="body">Almost every encrypted connection on the internet agrees its keys with elliptic-curve cryptography such as X25519. A large quantum computer would break that. Nobody has one yet, but traffic can be recorded today and decrypted once someone does, so anything that must stay secret for years is already exposed.</p>
+        <p class="body">The fix exists and is standardised: <strong>ML-KEM</strong> (NIST FIPS 203), used in a hybrid with X25519 called <strong>X25519MLKEM768</strong>. Current versions of Chrome, Edge, Firefox and Safari offer it by default, as do OpenSSL 3.5, Go and BoringSSL. A connection is only protected if the server accepts it too. That is what we measured.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">02 &middot; Results</span>
+    <hr class="rule" />
+    <div class="grid-cards">
+      <div class="tile tile-lead"><span class="step-no">69</span><h3 class="h-step">Post-quantum</h3><p class="muted">Chose X25519MLKEM768 when offered it alongside classical groups, as a browser offers. Every site that accepted it also preferred it.</p></div>
+      <div class="tile"><span class="step-no">19</span><h3 class="h-step">TLS 1.3, classical only</h3><p class="muted">Modern TLS but no post-quantum group. Usually a configuration or software-version change away.</p></div>
+      <div class="tile"><span class="step-no">14</span><h3 class="h-step">No TLS 1.3</h3><p class="muted">Post-quantum key exchange needs TLS 1.3, so these need a software or load-balancer upgrade first.</p></div>
+      <div class="tile"><span class="step-no">11</span><h3 class="h-step">Still accept TLS 1.0 or 1.1</h3><p class="muted">Deprecated since 2021 (RFC 8996). Some very large sites keep them on for old devices.</p></div>
+    </div>
+    <div style="margin-top:48px;color:var(--color-text)">
+<svg viewBox="0 0 760 316" width="100%" role="img" aria-labelledby="pqchart-t" style="max-width:760px;display:block">
+<title id="pqchart-t">Share of sites with post-quantum key exchange, by category</title>
+<rect x="190" y="6" width="12" height="12" fill="var(--color-accent-700)"/><text x="208" y="16" font-size="13" fill="currentColor">Post-quantum</text>
+<rect x="314" y="6" width="12" height="12" fill="var(--color-accent-2-400)"/><text x="332" y="16" font-size="13" fill="currentColor">TLS 1.3, classical only</text>
+<rect x="515" y="6" width="12" height="12" fill="var(--color-neutral-500)"/><text x="533" y="16" font-size="13" fill="currentColor">No TLS 1.3</text>
+<text x="0" y="55" font-size="14" font-weight="700" fill="currentColor">All 102 sites</text>
+<rect x="190.0" y="41" width="304.4" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 69 of 102</title></rect>
+<rect x="494.4" y="41" width="83.8" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 19 of 102</title></rect>
+<rect x="578.2" y="41" width="61.8" height="20" fill="var(--color-neutral-500)"><title>No TLS 1.3: 14 of 102</title></rect>
+<text x="652" y="55" font-size="14" font-weight="700" fill="currentColor">69 of 102 (68%)</text>
+<text x="0" y="89" font-size="14" fill="currentColor">Social &amp; media</text>
+<rect x="190.0" y="75" width="393.8" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 14 of 16</title></rect>
+<rect x="583.8" y="75" width="56.2" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 2 of 16</title></rect>
+<text x="652" y="89" font-size="14" fill="currentColor">14 of 16 (88%)</text>
+<text x="0" y="123" font-size="14" fill="currentColor">News</text>
+<rect x="190.0" y="109" width="337.5" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 9 of 12</title></rect>
+<rect x="527.5" y="109" width="37.5" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 1 of 12</title></rect>
+<rect x="565.0" y="109" width="75.0" height="20" fill="var(--color-neutral-500)"><title>No TLS 1.3: 2 of 12</title></rect>
+<text x="652" y="123" font-size="14" fill="currentColor">9 of 12 (75%)</text>
+<text x="0" y="157" font-size="14" fill="currentColor">Shopping &amp; travel</text>
+<rect x="190.0" y="143" width="337.5" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 12 of 16</title></rect>
+<rect x="527.5" y="143" width="56.2" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 2 of 16</title></rect>
+<rect x="583.8" y="143" width="56.2" height="20" fill="var(--color-neutral-500)"><title>No TLS 1.3: 2 of 16</title></rect>
+<text x="652" y="157" font-size="14" fill="currentColor">12 of 16 (75%)</text>
+<text x="0" y="191" font-size="14" fill="currentColor">Tech &amp; cloud</text>
+<rect x="190.0" y="177" width="337.5" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 18 of 24</title></rect>
+<rect x="527.5" y="177" width="56.2" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 3 of 24</title></rect>
+<rect x="583.8" y="177" width="56.2" height="20" fill="var(--color-neutral-500)"><title>No TLS 1.3: 3 of 24</title></rect>
+<text x="652" y="191" font-size="14" fill="currentColor">18 of 24 (75%)</text>
+<text x="0" y="225" font-size="14" fill="currentColor">Banks &amp; payments</text>
+<rect x="190.0" y="211" width="253.1" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 9 of 16</title></rect>
+<rect x="443.1" y="211" width="112.5" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 4 of 16</title></rect>
+<rect x="555.6" y="211" width="84.4" height="20" fill="var(--color-neutral-500)"><title>No TLS 1.3: 3 of 16</title></rect>
+<text x="652" y="225" font-size="14" fill="currentColor">9 of 16 (56%)</text>
+<text x="0" y="259" font-size="14" fill="currentColor">Government &amp; orgs</text>
+<rect x="190.0" y="245" width="180.0" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 4 of 10</title></rect>
+<rect x="370.0" y="245" width="135.0" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 3 of 10</title></rect>
+<rect x="505.0" y="245" width="135.0" height="20" fill="var(--color-neutral-500)"><title>No TLS 1.3: 3 of 10</title></rect>
+<text x="652" y="259" font-size="14" fill="currentColor">4 of 10 (40%)</text>
+<text x="0" y="293" font-size="14" fill="currentColor">Search &amp; portals</text>
+<rect x="190.0" y="279" width="168.8" height="20" fill="var(--color-accent-700)"><title>Post-quantum: 3 of 8</title></rect>
+<rect x="358.8" y="279" width="225.0" height="20" fill="var(--color-accent-2-400)"><title>TLS 1.3, classical only: 4 of 8</title></rect>
+<rect x="583.8" y="279" width="56.2" height="20" fill="var(--color-neutral-500)"><title>No TLS 1.3: 1 of 8</title></rect>
+<text x="652" y="293" font-size="14" fill="currentColor">3 of 8 (38%)</text>
+</svg>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">03 &middot; What stood out</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Who is ahead, and who is not</h2>
+      <div>
+        <p class="body"><strong>Social media, shopping and news lead.</strong> Most of these sites sit behind large CDNs and load balancers that switched post-quantum key exchange on, so many site owners got it without changing anything themselves.</p>
+        <p class="body"><strong>Banks and payments are split.</strong> americanexpress.com, bankofamerica.com, barclays.co.uk, coinbase.com, hdfcbank.com, paypal.com, rbc.com, visa.com and wellsfargo.com are post-quantum. chase.com, icicibank.com, sbi.co.in and stripe.com support TLS 1.3 without it, and citi.com, hsbc.com and mastercard.com do not offer TLS 1.3 at all. These are the organisations whose data most needs to stay confidential for years.</p>
+        <p class="body"><strong>Search portals and government sites trail.</strong> Of the search portals, only duckduckgo.com, google.com and naver.com are post-quantum. Of the ten government and international sites, only australia.gov.au, gov.uk, nasa.gov and who.int are, although governments set the migration deadlines for everyone else. One, un.org, still chose RSA key exchange, which has no forward secrecy, when offered a modern browser&rsquo;s settings.</p>
+        <p class="body"><strong>Big names without it yet</strong> include github.com, slack.com, wikipedia.org, amazon.com, flipkart.com, imdb.com and netflix.com. All of them support TLS 1.3, so the step is small.</p>
+        <p class="body"><strong>The groups in use are converging.</strong> Every post-quantum site accepted X25519MLKEM768. A few also accepted SecP256r1MLKEM768, MLKEM1024 or SecP384r1MLKEM1024.</p>
+        <p class="body"><strong>Certificates are still classical everywhere</strong>, as expected: 62 sites use RSA certificate keys and the rest ECDSA. Public certificate authorities do not issue post-quantum (ML-DSA) certificates yet, so key exchange is the part that can and should be fixed now.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">04 &middot; What it means for you</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Your front door is not your estate</h2>
+      <div>
+        <p class="body">A website behind a major CDN may already be post-quantum. The rest of an organisation usually is not: mail servers, VPNs, APIs, internal services, databases, the load balancers in front of them, and the keys and certificates in cloud accounts. That is where long-lived data travels.</p>
+        <p class="body">The order of work is the same for everyone:</p>
+        <ol class="plain-list" style="list-style:decimal;padding-left:20px">
+          <li>Inventory where classical key exchange and RSA are used, including in code and infrastructure as code.</li>
+          <li>Enable X25519MLKEM768 wherever TLS 1.3 already runs. It is often a setting or a library upgrade.</li>
+          <li>Upgrade what cannot do TLS 1.3, and turn off TLS 1.0 and 1.1 on the way.</li>
+          <li>Plan the move of signatures and certificates to ML-DSA (FIPS 204) as certificate authorities and clients support it.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">05 &middot; Try it yourself</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">pqscan is free and open source</h2>
+      <div>
+        <p class="body">Every number on this page came from <a href="https://github.com/paperdropio/pqscan">pqscan</a>, the scanner we built for our post-quantum readiness reviews. It checks a domain&rsquo;s web and mail servers, whole networks, AWS, Azure and Google Cloud accounts, and source code, and writes a one-page summary or a client-ready PDF. It is a single program with nothing else to install.</p>
+        <pre style="background:var(--color-neutral-900);color:var(--color-neutral-100);padding:16px 18px;overflow-x:auto;font-size:14px;line-height:22px;margin:20px 0">./pqscan yourdomain.com
+./pqscan -pdf report.pdf yourdomain.com
+./pqscan -net 10.0.0.0/24
+./pqscan -code ./src</pre>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+          <a class="btn btn-primary" href="https://github.com/paperdropio/pqscan/releases/latest" style="color:var(--color-bg)">Download pqscan</a>
+          <a class="btn btn-secondary" href="https://github.com/paperdropio/pqscan">Source on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">06 &middot; All results</span>
+    <hr class="rule" />
+    <div class="faq">
+      <details>
+        <summary>Every site we tested (102)</summary>
+        <div class="table-scroll" style="padding-bottom:24px">
+        <table class="table">
+          <thead><tr><th>Site</th><th>Category</th><th>Result</th><th>Key exchange chosen</th><th>TLS versions accepted</th><th>Certificate key</th></tr></thead>
+          <tbody>
+          <tr><td>americanexpress.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>bankofamerica.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>barclays.co.uk</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>coinbase.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>hdfcbank.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>paypal.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>rbc.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>visa.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>wellsfargo.com</td><td>Banks &amp; payments</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>australia.gov.au</td><td>Government &amp; orgs</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>gov.uk</td><td>Government &amp; orgs</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>nasa.gov</td><td>Government &amp; orgs</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>who.int</td><td>Government &amp; orgs</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>bbc.co.uk</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>cnn.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-384</td></tr>
+          <tr><td>espn.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>ndtv.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>nytimes.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>theguardian.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>timesofindia.indiatimes.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>washingtonpost.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>wsj.com</td><td>News</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>duckduckgo.com</td><td>Search &amp; portals</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>google.com</td><td>Search &amp; portals</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>naver.com</td><td>Search &amp; portals</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>airbnb.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>bestbuy.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>booking.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>doordash.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>ebay.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>expedia.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>ikea.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>shopify.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>target.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>tripadvisor.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>uber.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>walmart.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>facebook.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>instagram.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>linkedin.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>medium.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>pinterest.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>quora.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>reddit.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>spotify.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>tiktok.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>tumblr.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>twitch.tv</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>whatsapp.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>x.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>youtube.com</td><td>Social &amp; media</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>adobe.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>anthropic.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>apple.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>atlassian.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>cloudflare.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>docker.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>dropbox.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>gitlab.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>ibm.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>microsoft.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>mozilla.org</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>notion.so</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>openai.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>oracle.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>salesforce.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>stackoverflow.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>wordpress.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>zoom.us</td><td>Tech &amp; cloud</td><td><span class="tag tag-accent">Post-quantum</span></td><td>X25519MLKEM768</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>chase.com</td><td>Banks &amp; payments</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>icicibank.com</td><td>Banks &amp; payments</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>sbi.co.in</td><td>Banks &amp; payments</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>stripe.com</td><td>Banks &amp; payments</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>europa.eu</td><td>Government &amp; orgs</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>india.gov.in</td><td>Government &amp; orgs</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3</td><td>ECDSA P-256</td></tr>
+          <tr><td>usa.gov</td><td>Government &amp; orgs</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 4096</td></tr>
+          <tr><td>bloomberg.com</td><td>News</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>bing.com</td><td>Search &amp; portals</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>P-521</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>msn.com</td><td>Search &amp; portals</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>P-521</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>yahoo.com</td><td>Search &amp; portals</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>yandex.ru</td><td>Search &amp; portals</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>amazon.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>flipkart.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>imdb.com</td><td>Social &amp; media</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>netflix.com</td><td>Social &amp; media</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>ECDSA P-256</td></tr>
+          <tr><td>github.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>slack.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>wikipedia.org</td><td>Tech &amp; cloud</td><td><span class="tag tag-neutral">TLS 1.3, classical only</span></td><td>X25519</td><td>TLS 1.3, TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>citi.com</td><td>Banks &amp; payments</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>X25519</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>hsbc.com</td><td>Banks &amp; payments</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-256</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>mastercard.com</td><td>Banks &amp; payments</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-256</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>canada.ca</td><td>Government &amp; orgs</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-256</td><td>TLS 1.2, TLS 1.1 <strong>(old TLS)</strong></td><td>RSA 2048</td></tr>
+          <tr><td>irs.gov</td><td>Government &amp; orgs</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-384</td><td>TLS 1.2</td><td>RSA 4096</td></tr>
+          <tr><td>un.org</td><td>Government &amp; orgs</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>RSA (no key exchange group)</td><td>TLS 1.2, TLS 1.1 <strong>(old TLS)</strong></td><td>RSA 2048</td></tr>
+          <tr><td>forbes.com</td><td>News</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>X25519</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>reuters.com</td><td>News</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-256</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>baidu.com</td><td>Search &amp; portals</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-256</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>aliexpress.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>X25519</td><td>TLS 1.2</td><td>ECDSA P-256</td></tr>
+          <tr><td>etsy.com</td><td>Shopping &amp; travel</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>X25519</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>cisco.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>X25519</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>nvidia.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-256</td><td>TLS 1.2</td><td>RSA 2048</td></tr>
+          <tr><td>samsung.com</td><td>Tech &amp; cloud</td><td><span class="tag tag-neutral">No TLS 1.3</span></td><td>P-256</td><td>TLS 1.2, TLS 1.1, TLS 1.0 <strong>(old TLS)</strong></td><td>RSA 2048</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Raw data: <a href="/blog/post-quantum-tls-102-sites/data.json">data.json</a>.</p>
+      </details>
+      <details>
+        <summary>How we tested</summary>
+        <p>On 2026-12-04, from Pune, India, pqscan v0.1.0 connected to port 443 of each site&rsquo;s main domain. It first offered what a current browser offers, then offered each post-quantum group (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, MLKEM1024), each classical group and each TLS version on its own, and recorded what the server accepted. A sample of results, both post-quantum and not, was cross-checked with OpenSSL 3.6, and agreed. Only TLS handshakes were made: no pages were crawled and nothing was logged in to.</p>
+      </details>
+      <details>
+        <summary>Limits of this snapshot</summary>
+        <p>This is the main web address only, from one location on one day. Large sites serve traffic from many edges and can answer differently by region or over time, and their subdomains, apps, APIs and mail servers can differ from the front page. The list is our own selection of widely used services across categories, not a formal ranking. Corrections are welcome at <a href="mailto:hello@paperdrop.io">hello@paperdrop.io</a>.</p>
+      </details>
+    </div>
+  </section>
+  </article>
+
+  <section id="contact" class="section">
+    <span class="kicker">07 · Contact</span>
+    <hr class="rule" />
+    <div class="two-col" style="padding-top:20px;border-top:2px solid var(--color-accent-2)">
+      <div>
+        <h2 class="h-section"><a href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener" style="color:inherit">Check your whole estate</a></h2>
+        <p class="body">We run post-quantum readiness reviews across domains, networks, cloud accounts and code, and hand over a prioritised plan your team can act on. Tell us what you run and we will say where we would start.</p>
+        <a class="btn btn-primary" href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener" style="margin-top:24px;color:var(--color-bg)">Contact us</a>
+      </div>
+      <div style="display:grid;gap:0">
+        <div class="spec-row"><span>Contact</span><a href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener">Contact form on Beredo</a></div>
+        <div class="spec-row"><span>Pune</span><a href="tel:+917276197537">+91 7276 197 537</a></div>
+        <div class="spec-row"><span>Email</span><a href="mailto:hello@paperdrop.io">hello@paperdrop.io</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-links">
+    <a href="/digital-transformation/">Digital transformation</a>
+    <a href="/process-automation/">Process automation</a>
+    <a href="/consulting-training/">Consulting &amp; training</a>
+    <a href="/pune/">Pune</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#beredo">Beredo</a>
+    <a href="/#careers">Careers</a>
+  </div>
+  <footer class="footer">
+    <span>© 2026 Paperdrop. Pune.</span>
+    <span><a href="mailto:hello@paperdrop.io">hello@paperdrop.io</a></span>
+  </footer>
+
+</div>
+
+</body>
+</html>
