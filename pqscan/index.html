@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pqscan: free post-quantum readiness scanner | Paperdrop</title>
+<meta name="description" content="pqscan is a free, open-source scanner that checks domains, networks, AWS, Azure and Google Cloud accounts and source code for post-quantum readiness, and shows where RSA and classical key exchange are still used. One program, nothing to install, read-only." />
+<meta name="author" content="Paperdrop" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://paperdrop.io/pqscan/" />
+<link rel="icon" type="image/png" href="/assets/mark.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Paperdrop" />
+<meta property="og:url" content="https://paperdrop.io/pqscan/" />
+<meta property="og:title" content="pqscan: is your encryption ready for quantum?" />
+<meta property="og:description" content="pqscan is a free, open-source scanner that checks domains, networks, AWS, Azure and Google Cloud accounts and source code for post-quantum readiness, and shows where RSA and classical key exchange are still used. One program, nothing to install, read-only." />
+<meta property="og:image" content="https://paperdrop.io/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_CA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="pqscan: is your encryption ready for quantum?" />
+<meta name="twitter:description" content="pqscan is a free, open-source scanner that checks domains, networks, AWS, Azure and Google Cloud accounts and source code for post-quantum readiness, and shows where RSA and classical key exchange are still used. One program, nothing to install, read-only." />
+<meta name="twitter:image" content="https://paperdrop.io/assets/og.png" />
+<meta name="theme-color" content="#f2f2f3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://paperdrop.io/pqscan/#software",
+  "name": "pqscan",
+  "description": "pqscan is a free, open-source scanner that checks domains, networks, AWS, Azure and Google Cloud accounts and source code for post-quantum readiness, and shows where RSA and classical key exchange are still used. One program, nothing to install, read-only.",
+  "url": "https://paperdrop.io/pqscan/",
+  "image": "https://paperdrop.io/assets/pqscan/icon-512.png",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "softwareVersion": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "downloadUrl": "https://github.com/paperdropio/pqscan/releases/latest",
+  "codeRepository": "https://github.com/paperdropio/pqscan",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@id": "https://paperdrop.io/#organization",
+    "@type": "ProfessionalService",
+    "name": "Paperdrop",
+    "url": "https://paperdrop.io/"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/industry.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<nav id="top" class="nav" style="position:sticky;top:0;z-index:20;background:var(--color-bg);border-bottom:1px solid var(--color-divider);padding-inline:max(24px, calc((100% - 1160px) / 2 + 24px))">
+  <a class="nav-brand" href="/" aria-label="Paperdrop — home" style="display:flex;align-items:center;gap:10px;letter-spacing:0.05em;text-transform:uppercase;font-size:26px">
+    <img src="/assets/mark-68.png" alt="" width="34" height="34" style="display:block;object-fit:contain" />
+    <span><span style="color:var(--color-accent)">Paper</span><span style="color:var(--color-accent-2-700)">drop</span></span>
+  </a>
+  <a href="/#services">Services</a>
+  <a href="/#ai">AI capability</a>
+  <a href="/#method">Method</a>
+  <a href="/#about">About</a>
+  <a class="nav-product" href="/#beredo"><img src="/assets/logos/beredo.svg" alt="" width="18" height="18" />Beredo</a>
+  <a class="nav-product" href="/pqscan/"><img src="/assets/logos/pqscan.svg" alt="" width="18" height="18" style="border-radius:4px" />pqscan</a>
+  <a href="/#careers">Careers</a>
+  <a class="btn btn-primary" href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener" style="color:var(--color-bg)">Contact us</a>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="crumbs"><a href="/">Paperdrop</a> / <a href="/#beredo">Products</a> / pqscan</p>
+    <p class="beredo-brand" style="margin:0 0 24px"><img src="/assets/logos/pqscan.svg" alt="" width="40" height="40" style="border-radius:9px" />pqscan</p>
+    <h1 class="h-display">Is your encryption<br>ready for quantum?</h1>
+    <p class="lede">pqscan checks your domains, networks, cloud accounts and code for post-quantum readiness, and shows exactly where RSA and classical key exchange are still in use. It is free, open source and read-only, and it runs on your own machine.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+      <a class="btn btn-primary" href="https://github.com/paperdropio/pqscan/releases/latest" style="color:var(--color-bg)">Download pqscan</a>
+      <a class="btn btn-secondary" href="https://github.com/paperdropio/pqscan">Source on GitHub</a>
+    </div>
+    <p class="muted" style="margin-top:16px">Version 0.1.0 &middot; Linux, macOS and Windows &middot; MIT licence</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">01 &middot; What it checks</span>
+    <hr class="rule" />
+    <div class="grid-cards">
+      <div class="tile tile-lead">
+        <span class="step-no">01</span>
+        <h3 class="h-step">Domains</h3>
+        <p class="muted">A domain&#x27;s web and mail servers: every TLS version, post-quantum and classical group offered on its own, the certificate chain, SPF, DMARC, DKIM, MTA-STS, DNSSEC and security headers.</p>
+        <p class="muted" style="margin-top:10px"><code>pqscan example.com</code></p>
+      </div>
+      <div class="tile">
+        <span class="step-no">02</span>
+        <h3 class="h-step">Networks</h3>
+        <p class="muted">Every host on a network you own: open ports, then TLS and SSH on each, including SSH key exchange, host keys, ciphers and MACs.</p>
+        <p class="muted" style="margin-top:10px"><code>pqscan -net 10.0.0.0/24</code></p>
+      </div>
+      <div class="tile">
+        <span class="step-no">03</span>
+        <h3 class="h-step">Cloud</h3>
+        <p class="muted">Keys, certificates, TLS policies and endpoints in AWS, Azure or Google Cloud, through the provider&#x27;s own command-line tool with read-only list and describe calls.</p>
+        <p class="muted" style="margin-top:10px"><code>pqscan -cloud aws</code></p>
+      </div>
+      <div class="tile">
+        <span class="step-no">04</span>
+        <h3 class="h-step">Code</h3>
+        <p class="muted">Source code and infrastructure as code for the cryptography it uses: RSA, elliptic curves, weak key sizes, old TLS settings and private keys checked in by mistake.</p>
+        <p class="muted" style="margin-top:10px"><code>pqscan -code ./src</code></p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:28px">Prefer a browser? <code>pqscan -serve :8080</code> runs domain scans from a web page, for colleagues who would rather not open a terminal.</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">02 &middot; What you get</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <div>
+        <h2 class="h-section">One page, then every detail</h2>
+        <p class="body">Every scan ends with a one-page summary: a risk level, a verdict for each server, and the actions that matter most, in order. Ask for more when you need it.</p>
+        <ul class="plain-list">
+          <li><strong>-full</strong>: every handshake, certificate chain and finding</li>
+          <li><strong>-pdf report.pdf</strong>: a client-ready report</li>
+          <li><strong>-md</strong>, <strong>-html</strong>, <strong>-json</strong>: for wikis, tickets and other tools</li>
+          <li><strong>-strict</strong>: fails a CI build when anything is not post-quantum ready</li>
+        </ul>
+      </div>
+      <figure style="margin:0">
+        <img src="/assets/pqscan/summary.svg" alt="pqscan's one-page summary for cloudflare.com: every server post-quantum ready, with the remaining actions listed by priority" width="1119" height="733" style="width:100%;height:auto;display:block;box-shadow:0 12px 40px color-mix(in srgb, var(--color-text) 18%, transparent)" />
+        <figcaption class="muted" style="margin-top:12px">The summary for cloudflare.com, as pqscan prints it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">03 &middot; Install</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Running in a minute</h2>
+      <div>
+        <p class="body">With Homebrew on macOS or Linux:</p>
+        <pre style="background:var(--color-neutral-900);color:var(--color-neutral-100);padding:16px 18px;overflow-x:auto;font-size:14px;line-height:22px;margin:12px 0 24px">brew install paperdropio/tap/pqscan
+pqscan yourdomain.com</pre>
+        <p class="body">Or download the program for your system from the <a href="https://github.com/paperdropio/pqscan/releases/latest">releases page</a>, unpack it and run it:</p>
+        <pre style="background:var(--color-neutral-900);color:var(--color-neutral-100);padding:16px 18px;overflow-x:auto;font-size:14px;line-height:22px;margin:12px 0 24px">./pqscan yourdomain.com
+./pqscan -pdf report.pdf yourdomain.com</pre>
+        <p class="muted">Cloud scans use the AWS, Azure or Google Cloud command-line tool you already sign in with. Full instructions are in the <a href="https://github.com/paperdropio/pqscan#readme">README</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">04 &middot; Why you can run it</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <div>
+        <h2 class="h-section">Safe to point at production</h2>
+        <p class="body">A scanner you run against your own infrastructure has to be one you can trust. pqscan only looks; it never changes anything.</p>
+      </div>
+      <div style="display:grid;gap:0">
+        <div class="spec-row"><span>Read-only</span><span>It makes TLS and SSH handshakes, DNS lookups and cloud list and describe calls. It never logs in, changes settings or reads secrets.</span></div>
+        <div class="spec-row"><span>Runs where you are</span><span>Results stay on your machine. Nothing is sent to us or to any service.</span></div>
+        <div class="spec-row"><span>One program</span><span>A single file for Linux, macOS or Windows. No runtime, no dependencies, no agent to deploy.</span></div>
+        <div class="spec-row"><span>Open source</span><span>MIT licence. Read every line on GitHub; each release lists its SHA-256 checksums.</span></div>
+        <div class="spec-row"><span>Checked</span><span>Results were cross-checked against OpenSSL 3.6 in our study of 102 major websites.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">05 &middot; In practice</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">What it found on 102 major sites</h2>
+      <div>
+        <p class="body">We used pqscan to test the front door of 102 of the world&rsquo;s most-used websites. 68% already use post-quantum key exchange; banks and government sites lag, and 14 sites do not support TLS 1.3 at all.</p>
+        <p class="body"><a href="/blog/post-quantum-tls-102-sites/">Read the study &rarr;</a></p>
+        <p class="body">Want the whole estate checked, including networks, cloud accounts and code, with a prioritised plan your team can act on? That is our <a href="/post-quantum-security/">post-quantum security review</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <span class="kicker">06 · Contact</span>
+    <hr class="rule" />
+    <div class="two-col" style="padding-top:20px;border-top:2px solid var(--color-accent-2)">
+      <div>
+        <h2 class="h-section"><a href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener" style="color:inherit">Scan your infrastructure</a></h2>
+        <p class="body">Tell us what you run: domains, office or data-centre networks, AWS, Azure or Google Cloud, and code. We will reply with a fixed-price scope for a read-only scan and plan.</p>
+        <a class="btn btn-primary" href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener" style="margin-top:24px;color:var(--color-bg)">Contact us</a>
+      </div>
+      <div style="display:grid;gap:0">
+        <div class="spec-row"><span>Contact</span><a href="https://beredo.io/start/EKQK-JEYX" target="_blank" rel="noopener">Contact form on Beredo</a></div>
+        <div class="spec-row"><span>Pune</span><a href="tel:+917276197537">+91 7276 197 537</a></div>
+        <div class="spec-row"><span>Email</span><a href="mailto:hello@paperdrop.io">hello@paperdrop.io</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-links">
+    <a href="/digital-transformation/">Digital transformation</a>
+    <a href="/process-automation/">Process automation</a>
+    <a href="/consulting-training/">Consulting &amp; training</a>
+    <a href="/post-quantum-security/">Post-quantum security</a>
+    <a href="/pqscan/">pqscan</a>
+    <a href="/pune/">Pune</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#beredo">Beredo</a>
+    <a href="/#careers">Careers</a>
+  </div>
+  <footer class="footer">
+    <span>© 2026 Paperdrop. Pune.</span>
+    <span><a href="mailto:hello@paperdrop.io">hello@paperdrop.io</a></span>
+  </footer>
+
+</div>
+
+</body>
+</html>

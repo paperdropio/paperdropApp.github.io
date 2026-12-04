@@ -66,6 +66,7 @@ NAV = f'''
   <a href="/#method">Method</a>
   <a href="/#about">About</a>
   <a class="nav-product" href="/#beredo"><img src="/assets/logos/beredo.svg" alt="" width="18" height="18" />Beredo</a>
+  <a class="nav-product" href="/pqscan/"><img src="/assets/logos/pqscan.svg" alt="" width="18" height="18" style="border-radius:4px" />pqscan</a>
   <a href="/#careers">Careers</a>
   <a class="btn btn-primary" href="{CONTACT}" target="_blank" rel="noopener" style="color:var(--color-bg)">Contact us</a>
 </nav>
@@ -77,6 +78,8 @@ FOOTER_LINKS = [
     ("/digital-transformation/", "Digital transformation"),
     ("/process-automation/", "Process automation"),
     ("/consulting-training/", "Consulting &amp; training"),
+    ("/post-quantum-security/", "Post-quantum security"),
+    ("/pqscan/", "pqscan"),
     ("/pune/", "Pune"),
     ("/blog/", "Blog"),
     ("/#faq", "FAQ"),
@@ -101,15 +104,19 @@ def footer():
 </html>
 '''
 
-def contact_block(no):
+CONTACT_H = "Describe the process"
+CONTACT_P = ("Tell us about the workflow that costs you the most time, through the contact form. "
+             "We will reply with what we would look at first, and whether a review is worth your money.")
+
+def contact_block(no, h=CONTACT_H, p=CONTACT_P):
     return f'''
   <section id="contact" class="section">
     <span class="kicker">{no} · Contact</span>
     <hr class="rule" />
     <div class="two-col" style="padding-top:20px;border-top:2px solid var(--color-accent-2)">
       <div>
-        <h2 class="h-section"><a href="{CONTACT}" target="_blank" rel="noopener" style="color:inherit">Describe the process</a></h2>
-        <p class="body">Tell us about the workflow that costs you the most time, through the contact form. We will reply with what we would look at first, and whether a review is worth your money.</p>
+        <h2 class="h-section"><a href="{CONTACT}" target="_blank" rel="noopener" style="color:inherit">{h}</a></h2>
+        <p class="body">{p}</p>
         <a class="btn btn-primary" href="{CONTACT}" target="_blank" rel="noopener" style="margin-top:24px;color:var(--color-bg)">Contact us</a>
       </div>
       <div style="display:grid;gap:0">
@@ -227,6 +234,36 @@ SERVICES = {
     related_h="How we use this ourselves",
     related="The same discipline shapes our own practice. A very small team carries each engagement from review to handover, with language models doing the drafting, scaffolding and documentation that used to need a separate role each. Read more <a href=\"/#about\">about how we work</a>.",
   ),
+  "post-quantum-security": dict(
+    name="Post-quantum security",
+    title="Post-quantum readiness scanning for infrastructure, cloud and code | Paperdrop",
+    desc="Paperdrop scans your domains, networks, AWS, Azure and Google Cloud accounts and source code for encryption a quantum computer could break, and hands over a prioritised plan to fix it. Read-only. Based in Pune, India.",
+    h1=("Find the encryption", "a quantum computer will break."),
+    lede="We scan your web and mail servers, internal networks, cloud accounts and code for classical key exchange, RSA and outdated TLS, then tell you in plain language what to change first. The scan is read-only, and the report is yours.",
+    problem_h="Harvest now, decrypt later",
+    problem=[
+      "Almost every encrypted connection today agrees its keys with RSA or elliptic curves. A large quantum computer would break both. Traffic recorded now can be decrypted then, so contracts, health records, financial data and anything else that must stay private for years is already exposed.",
+      "The replacement is standardised. ML-KEM key exchange (NIST FIPS 203) is on by default in current browsers, OpenSSL and OpenSSH, and regulators are setting migration deadlines. But a connection is only protected when both ends support it, and most organisations do not know where their RSA and classical key exchange are.",
+      "Your public website may already be covered by its CDN: <a href=\"/blog/post-quantum-tls-102-sites/\">in our study of 102 major sites</a>, 68% were. The mail servers, VPNs, APIs, internal services, cloud key stores and the code behind them usually are not, and that is where long-lived data travels.",
+    ],
+    steps=[
+      ("Agree the scope", "Which domains, address ranges, cloud accounts and repositories, agreed and authorised in writing. Cloud access is a read-only role you create and can revoke at any time."),
+      ("Scan", "We run pqscan, our open-source scanner, against everything in scope: every TLS and SSH service, certificate chain, cloud key, certificate and load-balancer policy, and every place in code that uses RSA or classical cryptography."),
+      ("Prioritise", "Findings are ranked by real exposure. Recorded traffic without post-quantum key exchange comes first; RSA certificates that cannot be replaced yet go into a planned migration to ML-DSA."),
+      ("Fix and verify", "We help your team enable X25519MLKEM768, upgrade what cannot do TLS 1.3, retire TLS 1.0 and 1.1, and replace weak keys. Then we scan again to prove it."),
+    ],
+    receive=[
+      ("Summary", "A one-page risk summary management can read in two minutes"),
+      ("Full report", "A PDF report covering every server, account and repository, plus machine-readable results"),
+      ("Inventory", "Where RSA and classical key exchange are used: TLS, SSH, certificates, cloud keys and code"),
+      ("Plan", "Prioritised actions, each with the exact setting, library or certificate to change"),
+      ("Re-scan", "A follow-up scan after the fixes, so you can show auditors and customers the result"),
+    ],
+    related_h="Try it on your own domain first",
+    related="The scanner is free and open source. <a href=\"/pqscan/\">Download pqscan</a> and run it against your own domain in a minute. When you want the whole estate covered, including networks, cloud accounts and code, with a plan your team can act on, that is the review we run.",
+    contact_h="Scan your infrastructure",
+    contact_p="Tell us what you run: domains, office or data-centre networks, AWS, Azure or Google Cloud, and code. We will reply with a fixed-price scope for a read-only scan and plan.",
+  ),
 }
 
 def service_page(slug, s):
@@ -301,7 +338,7 @@ def service_page(slug, s):
       </div>
     </div>
   </section>
-{contact_block("05")}'''
+{contact_block("05", s.get("contact_h", CONTACT_H), s.get("contact_p", CONTACT_P))}'''
     return head(s["title"], s["desc"], path, ld, og_title=f'{s["name"]} | Paperdrop') + NAV + body + footer()
 
 # --------------------------------------------------------------------------
@@ -519,7 +556,7 @@ def and_list(xs):
     return ", ".join(xs[:-1]) + " and " + xs[-1]
 
 PQ_CONTACT_H = "Check your whole estate"
-PQ_CONTACT_P = ("We run post-quantum readiness reviews across domains, networks, cloud accounts and code, and hand over "
+PQ_CONTACT_P = ("We run <a href=\"/post-quantum-security/\">post-quantum readiness reviews</a> across domains, networks, cloud accounts and code, and hand over "
                 "a prioritised plan your team can act on. Tell us what you run and we will say where we would start.")
 
 def pq_post():
@@ -546,10 +583,7 @@ def pq_post():
       "publisher": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
       "about": ["Post-quantum cryptography", "TLS", "ML-KEM", "X25519MLKEM768"],
     }
-    contact = contact_block("07")
-    contact = contact.replace("Describe the process", PQ_CONTACT_H)
-    contact = contact.replace("Tell us about the workflow that costs you the most time, through the contact form. "
-                              "We will reply with what we would look at first, and whether a review is worth your money.", PQ_CONTACT_P)
+    contact = contact_block("07", PQ_CONTACT_H, PQ_CONTACT_P)
     body = f"""
   <article>
   <section class="hero">
@@ -632,7 +666,7 @@ def pq_post():
 ./pqscan -code ./src</pre>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
           <a class="btn btn-primary" href="{PQSCAN}/releases/latest" style="color:var(--color-bg)">Download pqscan</a>
-          <a class="btn btn-secondary" href="{PQSCAN}">Source on GitHub</a>
+          <a class="btn btn-secondary" href="/pqscan/">About pqscan</a>
         </div>
       </div>
     </div>
@@ -698,6 +732,158 @@ def blog_index():
                 path, ld, og_title="Paperdrop blog") + NAV + body + footer()
 
 # --------------------------------------------------------------------------
+# Product: pqscan
+# --------------------------------------------------------------------------
+
+PQ_PRODUCT_PATH = "/pqscan/"
+PQ_VERSION = "0.1.0"
+PQ_PRODUCT_DESC = ("pqscan is a free, open-source scanner that checks domains, networks, AWS, Azure and Google Cloud "
+                   "accounts and source code for post-quantum readiness, and shows where RSA and classical key "
+                   "exchange are still used. One program, nothing to install, read-only.")
+
+PQ_MODES = [
+    ("Domains", "pqscan example.com",
+     "A domain's web and mail servers: every TLS version, post-quantum and classical group offered on its own, "
+     "the certificate chain, SPF, DMARC, DKIM, MTA-STS, DNSSEC and security headers."),
+    ("Networks", "pqscan -net 10.0.0.0/24",
+     "Every host on a network you own: open ports, then TLS and SSH on each, including SSH key exchange, host keys, "
+     "ciphers and MACs."),
+    ("Cloud", "pqscan -cloud aws",
+     "Keys, certificates, TLS policies and endpoints in AWS, Azure or Google Cloud, through the provider's own "
+     "command-line tool with read-only list and describe calls."),
+    ("Code", "pqscan -code ./src",
+     "Source code and infrastructure as code for the cryptography it uses: RSA, elliptic curves, weak key sizes, "
+     "old TLS settings and private keys checked in by mistake."),
+]
+
+PQ_TRUST = [
+    ("Read-only", "It makes TLS and SSH handshakes, DNS lookups and cloud list and describe calls. It never logs in, changes settings or reads secrets."),
+    ("Runs where you are", "Results stay on your machine. Nothing is sent to us or to any service."),
+    ("One program", "A single file for Linux, macOS or Windows. No runtime, no dependencies, no agent to deploy."),
+    ("Open source", "MIT licence. Read every line on GitHub; each release lists its SHA-256 checksums."),
+    ("Checked", "Results were cross-checked against OpenSSL 3.6 in our study of 102 major websites."),
+]
+
+def pqscan_page():
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": SITE + PQ_PRODUCT_PATH + "#software",
+        "name": "pqscan",
+        "description": PQ_PRODUCT_DESC,
+        "url": SITE + PQ_PRODUCT_PATH,
+        "image": SITE + "/assets/pqscan/icon-512.png",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "softwareVersion": PQ_VERSION,
+        "license": "https://opensource.org/licenses/MIT",
+        "downloadUrl": PQSCAN + "/releases/latest",
+        "codeRepository": PQSCAN,
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "author": {"@id": ORG_ID, "@type": "ProfessionalService", "name": "Paperdrop", "url": SITE + "/"},
+    }
+    modes = "\n".join(
+        f'''      <div class="{'tile tile-lead' if i == 0 else 'tile'}">
+        <span class="step-no">{i + 1:02d}</span>
+        <h3 class="h-step">{esc(name)}</h3>
+        <p class="muted">{esc(text)}</p>
+        <p class="muted" style="margin-top:10px"><code>{esc(cmd)}</code></p>
+      </div>''' for i, (name, cmd, text) in enumerate(PQ_MODES))
+    trust = rows_html([(k, esc(v)) for k, v in PQ_TRUST])
+    pre = ('style="background:var(--color-neutral-900);color:var(--color-neutral-100);padding:16px 18px;'
+           'overflow-x:auto;font-size:14px;line-height:22px;margin:12px 0 24px"')
+    body = f"""
+  <section class="hero">
+    <p class="crumbs"><a href="/">Paperdrop</a> / <a href="/#beredo">Products</a> / pqscan</p>
+    <p class="beredo-brand" style="margin:0 0 24px"><img src="/assets/logos/pqscan.svg" alt="" width="40" height="40" style="border-radius:9px" />pqscan</p>
+    <h1 class="h-display">Is your encryption<br>ready for quantum?</h1>
+    <p class="lede">pqscan checks your domains, networks, cloud accounts and code for post-quantum readiness, and shows exactly where RSA and classical key exchange are still in use. It is free, open source and read-only, and it runs on your own machine.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+      <a class="btn btn-primary" href="{PQSCAN}/releases/latest" style="color:var(--color-bg)">Download pqscan</a>
+      <a class="btn btn-secondary" href="{PQSCAN}">Source on GitHub</a>
+    </div>
+    <p class="muted" style="margin-top:16px">Version {PQ_VERSION} &middot; Linux, macOS and Windows &middot; MIT licence</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">01 &middot; What it checks</span>
+    <hr class="rule" />
+    <div class="grid-cards">
+{modes}
+    </div>
+    <p class="muted" style="margin-top:28px">Prefer a browser? <code>pqscan -serve :8080</code> runs domain scans from a web page, for colleagues who would rather not open a terminal.</p>
+  </section>
+
+  <section class="section">
+    <span class="kicker">02 &middot; What you get</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <div>
+        <h2 class="h-section">One page, then every detail</h2>
+        <p class="body">Every scan ends with a one-page summary: a risk level, a verdict for each server, and the actions that matter most, in order. Ask for more when you need it.</p>
+        <ul class="plain-list">
+          <li><strong>-full</strong>: every handshake, certificate chain and finding</li>
+          <li><strong>-pdf report.pdf</strong>: a client-ready report</li>
+          <li><strong>-md</strong>, <strong>-html</strong>, <strong>-json</strong>: for wikis, tickets and other tools</li>
+          <li><strong>-strict</strong>: fails a CI build when anything is not post-quantum ready</li>
+        </ul>
+      </div>
+      <figure style="margin:0">
+        <img src="/assets/pqscan/summary.svg" alt="pqscan's one-page summary for cloudflare.com: every server post-quantum ready, with the remaining actions listed by priority" width="1119" height="733" style="width:100%;height:auto;display:block;box-shadow:0 12px 40px color-mix(in srgb, var(--color-text) 18%, transparent)" />
+        <figcaption class="muted" style="margin-top:12px">The summary for cloudflare.com, as pqscan prints it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">03 &middot; Install</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">Running in a minute</h2>
+      <div>
+        <p class="body">With Homebrew on macOS or Linux:</p>
+        <pre {pre}>brew install paperdropio/tap/pqscan
+pqscan yourdomain.com</pre>
+        <p class="body">Or download the program for your system from the <a href="{PQSCAN}/releases/latest">releases page</a>, unpack it and run it:</p>
+        <pre {pre}>./pqscan yourdomain.com
+./pqscan -pdf report.pdf yourdomain.com</pre>
+        <p class="muted">Cloud scans use the AWS, Azure or Google Cloud command-line tool you already sign in with. Full instructions are in the <a href="{PQSCAN}#readme">README</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">04 &middot; Why you can run it</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <div>
+        <h2 class="h-section">Safe to point at production</h2>
+        <p class="body">A scanner you run against your own infrastructure has to be one you can trust. pqscan only looks; it never changes anything.</p>
+      </div>
+      <div style="display:grid;gap:0">
+{trust}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="kicker">05 &middot; In practice</span>
+    <hr class="rule" />
+    <div class="two-col">
+      <h2 class="h-section">What it found on 102 major sites</h2>
+      <div>
+        <p class="body">We used pqscan to test the front door of 102 of the world&rsquo;s most-used websites. 68% already use post-quantum key exchange; banks and government sites lag, and 14 sites do not support TLS 1.3 at all.</p>
+        <p class="body"><a href="{PQ_PATH}">Read the study &rarr;</a></p>
+        <p class="body">Want the whole estate checked, including networks, cloud accounts and code, with a prioritised plan your team can act on? That is our <a href="/post-quantum-security/">post-quantum security review</a>.</p>
+      </div>
+    </div>
+  </section>
+{contact_block("06", "Scan your infrastructure", "Tell us what you run: domains, office or data-centre networks, AWS, Azure or Google Cloud, and code. We will reply with a fixed-price scope for a read-only scan and plan.")}"""
+    return head("pqscan: free post-quantum readiness scanner | Paperdrop", PQ_PRODUCT_DESC, PQ_PRODUCT_PATH, ld,
+                og_title="pqscan: is your encryption ready for quantum?") + NAV + body + footer()
+
+# --------------------------------------------------------------------------
 
 def write(rel, content):
     p = ROOT / rel
@@ -711,5 +897,6 @@ if __name__ == "__main__":
     for slug, L in LOCATIONS.items():
         write(f"{slug}/index.html", location_page(slug, L))
     write("404.html", not_found_page())
+    write("pqscan/index.html", pqscan_page())
     write("blog/index.html", blog_index())
     write(f"blog/{PQ_SLUG}/index.html", pq_post())
